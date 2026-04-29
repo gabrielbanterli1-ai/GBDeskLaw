@@ -146,7 +146,7 @@ export default function HomeScreen() {
         <View style={{ backgroundColor: colors.primary, paddingHorizontal: 20, paddingTop: 20, paddingBottom: 28 }}>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
             <View>
-              <Text style={{ fontSize: 22, fontWeight: '800', color: '#FFFFFF', letterSpacing: 0.5 }}>LawDesk</Text>
+              <Text style={{ fontSize: 22, fontWeight: '800', color: '#FFFFFF', letterSpacing: 0.5 }}>GBDeskLaw</Text>
               <Text style={{ fontSize: 13, color: '#FFFFFF99', marginTop: 2, textTransform: 'capitalize' }}>{dataHoje}</Text>
             </View>
             <View style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: colors.accent + '30', alignItems: 'center', justifyContent: 'center' }}>
