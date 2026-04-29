@@ -36,6 +36,7 @@ type RuntimePalette = SchemePaletteItem & {
   tabIconDefault: string;
   tabIconSelected: string;
   border: string;
+  accent: string;
 };
 
 function buildRuntimePalette(scheme: ColorScheme): RuntimePalette {
@@ -45,9 +46,10 @@ function buildRuntimePalette(scheme: ColorScheme): RuntimePalette {
     text: base.foreground,
     background: base.background,
     tint: base.primary,
+    accent: base.accent,
     icon: base.muted,
     tabIconDefault: base.muted,
-    tabIconSelected: base.primary,
+    tabIconSelected: base.accent ?? base.primary,
     border: base.border,
   };
 }

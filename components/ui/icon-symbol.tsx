@@ -9,21 +9,58 @@ type IconMapping = Record<SymbolViewProps["name"], ComponentProps<typeof Materia
 type IconSymbolName = keyof typeof MAPPING;
 
 /**
- * Add your SF Symbols to Material Icons mappings here.
- * - see Material Icons in the [Icons Directory](https://icons.expo.fyi).
- * - see SF Symbols in the [SF Symbols](https://developer.apple.com/sf-symbols/) app.
+ * SF Symbols to Material Icons mappings for LawDesk
  */
 const MAPPING = {
   "house.fill": "home",
   "paperplane.fill": "send",
   "chevron.left.forwardslash.chevron.right": "code",
   "chevron.right": "chevron-right",
-} as IconMapping;
+  "chevron.left": "chevron-left",
+  "calendar": "calendar-month",
+  "calendar.badge.clock": "timer",
+  "calendar.badge.plus": "event",
+  "person.2.fill": "groups",
+  "person.fill": "person",
+  "clock.fill": "access-time",
+  "bell.fill": "notifications",
+  "bell.slash.fill": "notifications-off",
+  "checkmark.circle.fill": "check-circle",
+  "checkmark.circle": "check-circle-outline",
+  "xmark.circle.fill": "cancel",
+  "trash.fill": "delete",
+  "pencil": "edit",
+  "plus": "add",
+  "plus.circle.fill": "add-circle",
+  "ellipsis": "more-horiz",
+  "ellipsis.circle": "more-horiz",
+  "magnifyingglass": "search",
+  "arrow.left": "arrow-back",
+  "arrow.right": "arrow-forward",
+  "doc.text.fill": "description",
+  "folder.fill": "folder",
+  "mappin.fill": "place",
+  "mappin": "place",
+  "exclamationmark.triangle.fill": "warning",
+  "info.circle.fill": "info",
+  "star.fill": "star",
+  "gavel": "gavel",
+  "scale.3d": "balance",
+  "building.columns.fill": "account-balance",
+  "list.bullet": "list",
+  "slider.horizontal.3": "tune",
+  "xmark": "close",
+  "checkmark": "check",
+  "square.and.arrow.up": "share",
+  "square.and.pencil": "edit-note",
+  "arrow.clockwise": "refresh",
+  "exclamationmark.circle.fill": "error",
+  "circle.fill": "circle",
+  "circle": "radio-button-unchecked",
+} as unknown as IconMapping;
 
 /**
  * An icon component that uses native SF Symbols on iOS, and Material Icons on Android and web.
- * This ensures a consistent look across platforms, and optimal resource usage.
- * Icon `name`s are based on SF Symbols and require manual mapping to Material Icons.
  */
 export function IconSymbol({
   name,
