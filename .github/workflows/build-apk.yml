@@ -1,0 +1,80 @@
+name: Build APK
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: 'pnpm'
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v2
+        with:
+          version: 9
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install EAS CLI
+        run: npm install -g eas-cli
+
+      - name: Build APK with EAS
+        env:
+          EAS_NO_VCS_CHECK: 1
+        run: |
+          eas build --platform android --local --output ./GBDeskLaw.apk
+
+      - name: Upload APK to artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: GBDeskLaw-APK
+          path: ./GBDeskLaw.apk
+
+      - name: Create Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v1
+        with:
+          files: ./GBDeskLaw.apk
+          body: |
+            # GBDeskLaw - Gestor de Prazos e Audiências
+            
+            Aplicativo completo para advogados com:
+            - 📊 Dashboard com resumo do dia
+            - ⏰ Controle de prazos processuais
+            - ⚖️ Gerenciamento de audiências
+            - 📅 Agenda mensal interativa
+            - 🔔 Notificações push em tempo real
+            - 💾 Persistência local
+            
+            ## Como Instalar
+            
+            1. Baixe o arquivo `GBDeskLaw.apk`
+            2. Abra no seu telefone Android
+            3. Se receber aviso de "fonte desconhecida", ative em Configurações > Segurança
+            4. Toque em "Instalar"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
